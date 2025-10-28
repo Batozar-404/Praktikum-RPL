@@ -1,0 +1,11 @@
+@startuml usecaseDiagram
+
+left to right direction
+
+actor "Mahasiswa" as M
+
+M --> (Cari Buku)
+(Cari Buku) <|-- (Pinjam Buku) : extends
+(Pinjam Buku) --> (Login) : include
+
+@enduml

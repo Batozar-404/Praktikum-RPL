@@ -1,0 +1,22 @@
+@startuml sequenceDiagram
+
+actor Mahasiswa as M
+participant "Sistem" as S
+participant "Database" as DB
+
+M -> S: Login(username, password)
+S -> DB: Verifikasi data login
+DB --> S: status Login
+S --> M: Tampilkan hasil login
+
+M -> S: Cari Judul Buku
+S -> DB: Ambil data buku
+DB --> S: Daftar buku tersedia
+S --> M: Tampilkan hasil pencarian
+
+M -> S: Pinjam Buku(id_buku)
+S -> DB: Update status buku
+DB --> S: Konfirmasi peminjaman
+S --> M: Peminjaman berhasil
+
+@enduml

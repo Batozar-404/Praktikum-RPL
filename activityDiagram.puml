@@ -1,0 +1,19 @@
+@startuml activityDiagram
+
+start
+:Login Ke Sistem;
+if (login berhasil?) then (ya)
+  :Cari Buku;
+  :Pilih Buku untuk Dipinjam;
+  if (buku tersedia?) then (ya)
+    :Konfirmasi Peminjaman;
+    :Simpan Data Peminjaman;
+    :Tampilkan Notifikasi Sukses;
+  else (tidak)
+    :Tampilkan Notifikasi Buku Tidak Tersedia;
+    endif
+else (tidak)
+  :Tampilkan Notifikasi Login Gagal;
+endif
+stop
+@enduml
